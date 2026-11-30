@@ -77,6 +77,22 @@ design/stitch/
 - "Düz" seçiliyse %6 üstü eğimli segmente ağır ceza.
 - Rotadan sapma eşiği 40 m; GPS doğruluğu > 25 m olan noktaları at.
 
+## Bilinen önemli sorunlar (2026-11-30 taraması — ayrıntı `docs/08-proje-raporu.md`)
+Yeni bir işe başlamadan önce bunları hatırla; ilgili koda dokunuyorsan önce bunları düzelt.
+1. **Sihirbazın 4 ekstrası sunucuda yok sayılıyor:** `litStreets`, `transitEnd`, `dog`, `bikeLanes` arayüzde var, `_shared/schema.ts` kabul ediyor ama `generate.ts`/`scoring.ts`/`ors.ts` kullanmıyor (önbellek anahtarını da gereksiz bölüyor). Ya gizle ya OSM etiketleriyle uygula (`lit=yes`, `cycleway`, `public_transport`).
+2. **Paylaşımlarda bağlantı yok:** 5 `Share.share` çağrısı düz metin; derin bağlantı/universal link yok.
+3. **Analitik yok:** PostHog yığında yazıyor ama kurulu değil.
+4. **Canlı takipte yön tarifi ve yeniden rota yok** (`ors.ts` `instructions: false`).
+5. **Rota kartı ikonu Türkçe etiket metnine bağlı** (`RouteResultCard.tsx`); sunucu `labelKey` döndürmeli — çok dil için şart.
+6. Onboarding'de gizlilik bölgesi kurulmuyor; NetInfo/çevrimdışı uyarısı yok; `record.tsx` kayıt yokken her saniye yeniden çiziliyor.
+7. `src/types/database.ts` elle yazılmış; `db:types` çıktısına geçilmeli.
+
+## Uzun vadeli vizyon (ayrıntı `docs/09-kuresel-vizyon.md`)
+Hedef: dünya çapında, turistlerin de kullandığı bir uygulama. Rota üzerindeki **simge yapı/heykel/sanat eserlerini fotoğraflı göster** (ör. Beşiktaş Kartal heykeli). Bu yüzden yeni kodda:
+- Metni asla bileşende ya da sunucu yanıtında Türkçe sabit olarak tutma; anahtar döndür, çeviriyi istemci yapsın.
+- Birim (km/mil), tarih, ondalık ayraç biçimlendirmesini yerel ayara bağlı tek yerden yap.
+- İstanbul'a özel sabitleri (bbox, karo listesi, seed) şehir parametresiyle yaz; sabit koordinat gömme.
+
 ## Çalışma şekli
 - Her görevde önce `TASKS.md`'ye bak; bitirdiğin maddeyi `[x]` yap.
 - Büyük değişikliklerden önce kısa bir plan yaz ve onay iste.

@@ -46,3 +46,25 @@ Claude Code her adımı bitirince ilgili maddeyi `[x]` yapar. Promptlar: `prompt
 - [ ] Dış test öncesi: kullanım koşulları + gizlilik politikası yazıldı (docs/legal); GitHub Pages açılacak, `notify-report` kurulacak (docs/07 §4b)
 - [x] Canlı takip: harita ön planda, rotalı kayıtta rota yönüne dönük (3B / düz / kuzey), altta tempo·mesafe·süre şeridi + yukarı çekilen detay çekmecesi (cihazda doğrulama bekliyor: dışarıda yürüyüş)
 - [ ] **HERKESE AÇIK YAYINDAN ÖNCE: Supabase 'Confirm email' tekrar aç** (önce Resend SMTP + alan adı; docs/07 §5)
+
+## Tarama raporundan çıkan işler (2026-11-30, `docs/08-proje-raporu.md`)
+- [ ] Sihirbazın çalışmayan 4 ekstrasını gizle ya da uygula (`litStreets`, `transitEnd`, `dog`, `bikeLanes`)
+- [ ] PostHog + 10 temel olay (kapalı testten önce)
+- [ ] Onboarding'de gizlilik bölgesi teklifi
+- [ ] `record.tsx` gereksiz saniyelik yeniden çizim
+- [ ] Hızlı rota (tek dokunuş, son tercihlerle)
+- [ ] Bağlantılı paylaşım: universal/app link + web önizleme sayfası
+- [ ] Sunucudan `labelKey`; çevrimdışı şeridi (NetInfo)
+- [ ] Sesli adım adım yön tarifi + sapmada yeniden rota
+- [ ] GPX dışa aktarma
+- [ ] `database.ts` → `db:types` üretilmiş tiplere geçiş
+- [ ] P2.2c cihazda doğrulanınca yukarıda `[x]` yap
+
+## Faz 4 — Küresel vizyon (`docs/09-kuresel-vizyon.md`)
+- [ ] G1 Rota üzerindeki simge yerler: OSM `tourism=artwork/attraction`, `historic=memorial/monument` + `wikidata` → fotoğraf (Wikimedia Commons, lisans/atıf), rota detayında "Yol üstünde göreceklerin"
+- [ ] G2 Kullanıcı fotoğrafının simge yere bağlanması (topluluk fotoğrafları)
+- [ ] G3 "Keşif turu" rota türü: süreye sığan, simge yerlerden geçen rota
+- [ ] G4 Çok dil altyapısı (expo-localization + i18next), birim/yerel ayar
+- [ ] G5 İkinci şehir (Ankara/İzmir) — veri hattının şehirden bağımsız çalıştığını kanıtla
+- [ ] G6 Kendi yönlendirme sunucusu (ORS/GraphHopper/Valhalla) ve isteğe bağlı OSM verisi
+- [ ] G7 Turist şehirleri (Paris, Roma, Barselona…) + GDPR
