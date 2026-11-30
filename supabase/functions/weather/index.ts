@@ -120,17 +120,15 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     // 6) Yaz; eski kayıtları (1 günden eski) temizle.
-    await admin
-      .from('weather_cache')
-      .upsert(
-        {
-          cell_key: cell.key,
-          provider: weather.provider,
-          payload: weather,
-          fetched_at: new Date().toISOString(),
-        },
-        { onConflict: 'cell_key' },
-      );
+    await admin.from('weather_cache').upsert(
+      {
+        cell_key: cell.key,
+        provider: weather.provider,
+        payload: weather,
+        fetched_at: new Date().toISOString(),
+      },
+      { onConflict: 'cell_key' },
+    );
     await admin
       .from('weather_cache')
       .delete()

@@ -11,7 +11,7 @@ Detaylar:
 - Teknik mimari ve rota algoritması → `docs/03-teknik-mimari.md`
 - Veritabanı → `docs/04-veri-modeli.md`
 - Fazlar, kurulum, riskler → `docs/05-yol-haritasi-ve-riskler.md`
-- Tasarım referansı → `design/stitch/*.html` ve `design/stitch/DESIGN.md`
+- Tasarım referansı → `design/stitch/*.html` ve `design/stitch/bosphorus_kinetic/DESIGN.md`
 - İlerleme → `TASKS.md`
 
 ## Geliştirici bağlamı

@@ -1,7 +1,8 @@
 // Push bildirimi metinleri ve hedef ekran verisi (saf fonksiyonlar; Deno ve Jest'te çalışır).
 // Gizlilik: kilit ekranında görünür, bu yüzden yorum metni gibi içerik konmaz; yalnızca kimin ne yaptığı yazılır.
 
-export type NotificationType = 'follow' | 'follow_request' | 'follow_accepted' | 'kudos' | 'comment';
+export type NotificationType =
+  'follow' | 'follow_request' | 'follow_accepted' | 'kudos' | 'comment';
 
 export type SettingKey = 'follows' | 'kudos' | 'comments';
 

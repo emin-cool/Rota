@@ -124,9 +124,9 @@ describe('shouldThrottle', () => {
     expect(shouldThrottle({ lastSimilarPushedAt: null, recentPushCount: BURST_MAX, now })).toBe(
       true,
     );
-    expect(
-      shouldThrottle({ lastSimilarPushedAt: null, recentPushCount: BURST_MAX - 1, now }),
-    ).toBe(false);
+    expect(shouldThrottle({ lastSimilarPushedAt: null, recentPushCount: BURST_MAX - 1, now })).toBe(
+      false,
+    );
   });
 });
 

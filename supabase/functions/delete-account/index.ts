@@ -50,7 +50,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     // 1) Storage: {userId}/ altındaki tüm dosyalar (sayfa sayfa).
     for (const bucket of BUCKETS) {
       for (;;) {
-        const { data: files, error } = await admin.storage.from(bucket).list(userId, { limit: 100 });
+        const { data: files, error } = await admin.storage
+          .from(bucket)
+          .list(userId, { limit: 100 });
         if (error) throw error;
         if (!files || files.length === 0) break;
         const { error: rmError } = await admin.storage

@@ -40,7 +40,13 @@ interface ExpoTicket {
   details?: { error?: string };
 }
 
-const TYPES: NotificationType[] = ['follow', 'follow_request', 'follow_accepted', 'kudos', 'comment'];
+const TYPES: NotificationType[] = [
+  'follow',
+  'follow_request',
+  'follow_accepted',
+  'kudos',
+  'comment',
+];
 
 function json(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -119,7 +125,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
       .neq('id', rec.id)
       .not('pushed_at', 'is', null)
       .gte('pushed_at', new Date(now - THROTTLE_MS).toISOString());
-    similar = rec.activity_id ? similar.eq('activity_id', rec.activity_id) : similar.is('activity_id', null);
+    similar = rec.activity_id
+      ? similar.eq('activity_id', rec.activity_id)
+      : similar.is('activity_id', null);
     const { data: similarRows } = await similar.order('pushed_at', { ascending: false }).limit(1);
     const lastSimilar = similarRows?.[0]?.pushed_at ? Date.parse(similarRows[0].pushed_at) : null;
 
@@ -178,7 +186,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     const sent = tickets.filter((t) => t.status === 'ok').length;
     if (sent > 0) {
-      await db.from('notifications').update({ pushed_at: new Date().toISOString() }).eq('id', rec.id);
+      await db
+        .from('notifications')
+        .update({ pushed_at: new Date().toISOString() })
+        .eq('id', rec.id);
     }
     return json({ ok: true, sent, removedTokens: dead.length });
   } catch (e) {
